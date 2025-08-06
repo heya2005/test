@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투두리스트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">투두리스트</h1>
+            <div class="view-toggle">
+                <button class="toggle-btn active" data-view="list">리스트</button>
+                <button class="toggle-btn" data-view="calendar">달력</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 할일 추가 폼 -->
+            <div class="add-todo-section">
+                <form id="todoForm" class="todo-form">
+                    <div class="input-group">
+                        <input type="text" id="todoInput" placeholder="할 일을 입력하세요..." required>
+                        <input type="date" id="todoDate" required>
+                        <button type="submit" class="add-btn">추가</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 리스트 뷰 -->
+            <div id="listView" class="view-section active">
+                <div class="todo-list" id="todoList">
+                    <!-- 할일들이 여기에 동적으로 추가됩니다 -->
+                </div>
+            </div>
+
+            <!-- 달력 뷰 -->
+            <div id="calendarView" class="view-section">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="nav-btn">&lt;</button>
+                    <h2 id="currentMonth">2024년 1월</h2>
+                    <button id="nextMonth" class="nav-btn">&gt;</button>
+                </div>
+                <div class="calendar">
+                    <div class="calendar-weekdays">
+                        <div>일</div>
+                        <div>월</div>
+                        <div>화</div>
+                        <div>수</div>
+                        <div>목</div>
+                        <div>금</div>
+                        <div>토</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- 달력 날짜들이 여기에 동적으로 추가됩니다 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 할일 수정 모달 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>할 일 수정</h3>
+            <form id="editForm">
+                <input type="text" id="editInput" placeholder="할 일을 입력하세요..." required>
+                <input type="date" id="editDate" required>
+                <div class="modal-buttons">
+                    <button type="submit" class="save-btn">저장</button>
+                    <button type="button" class="cancel-btn">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
